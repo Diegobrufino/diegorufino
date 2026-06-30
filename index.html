@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego Rufino — IT Project Manager</title>
+<meta name="description" content="Portfólio de projetos em TI, infraestrutura e sistemas — Diego Rufino">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#15233D;
+    --steel:#3D5A80;
+    --slate:#5C6B7A;
+    --bg:#F3F5F8;
+    --panel:#FFFFFF;
+    --teal:#2E8B8B;
+    --teal-light:#E6F2F2;
+    --line:#DDE3EA;
+    --text:#1C2733;
+    --text-soft:#5C6B7A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'IBM Plex Sans', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- Layout helpers ---------- */
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:96px 0;}
+  @media (max-width:640px){ section{padding:64px 0;} }
+
+  /* ---------- Top status bar (signature element) ---------- */
+  .statusbar{
+    background:var(--navy);
+    color:#AEC3D8;
+    font-size:13px;
+    letter-spacing:.04em;
+  }
+  .statusbar .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:10px; padding-bottom:10px;
+    flex-wrap:wrap; gap:8px;
+  }
+  .statusbar .dot{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:#3ED598; margin-right:8px; box-shadow:0 0 0 3px rgba(62,213,152,.18);
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:50;
+  }
+  header.nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{font-weight:700; font-size:18px; color:var(--navy); letter-spacing:-.01em;}
+  .brand span{color:var(--teal);}
+  nav.links{display:flex; gap:32px; font-size:14px; font-weight:500; color:var(--text-soft);}
+  nav.links a:hover{color:var(--navy);}
+  @media (max-width:640px){ nav.links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--navy) 0%, #1C2E4D 100%);
+    color:#fff;
+    padding:120px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 85%);
+  }
+  .hero .wrap{position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:#7FB8B8;
+    letter-spacing:.08em; text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px);
+    font-weight:700; letter-spacing:-.02em;
+    max-width:720px;
+    color:#fff;
+  }
+  .hero h1 em{font-style:normal; color:#7FD4D4;}
+  .hero p.lead{
+    margin-top:22px; max-width:560px;
+    font-size:17px; color:#C2CDDB;
+  }
+  .hero .cta-row{margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:4px;
+    font-size:14px; font-weight:600;
+    border:1px solid transparent;
+    transition:all .15s ease;
+  }
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:#256f6f;}
+  .btn-ghost{border-color:rgba(255,255,255,.3); color:#fff;}
+  .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,.06);}
+
+  /* ---------- Metrics strip ---------- */
+  .metrics{
+    background:var(--panel); border-bottom:1px solid var(--line);
+  }
+  .metrics .wrap{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    gap:24px; padding:36px 28px;
+  }
+  @media (max-width:640px){ .metrics .wrap{grid-template-columns:repeat(2,1fr);} }
+  .metric .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:28px; font-weight:600; color:var(--navy);
+  }
+  .metric .label{font-size:13px; color:var(--text-soft); margin-top:4px;}
+
+  /* ---------- Section heads ---------- */
+  .sec-head{margin-bottom:48px;}
+  .sec-eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    color:var(--teal); letter-spacing:.08em; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .sec-head h2{font-size:30px; font-weight:700; color:var(--navy); letter-spacing:-.01em;}
+  .sec-head p{margin-top:10px; color:var(--text-soft); max-width:560px; font-size:15px;}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:24px;
+  }
+  @media (max-width:760px){ .projects-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:28px;
+    display:flex; flex-direction:column;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:var(--steel); transform:translateY(-2px);}
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    color:var(--teal); background:var(--teal-light);
+    display:inline-block; padding:4px 9px; border-radius:3px;
+    margin-bottom:16px; letter-spacing:.03em; width:fit-content;
+  }
+  .card h3{font-size:18px; font-weight:600; color:var(--navy); margin-bottom:10px;}
+  .card p{font-size:14px; color:var(--text-soft); margin-bottom:18px; flex-grow:1;}
+  .card .result{
+    border-top:1px dashed var(--line);
+    padding-top:14px; margin-top:auto;
+    font-size:13px; color:var(--navy); font-weight:500;
+  }
+  .card .result .mono{color:var(--teal);}
+  .card .placeholder-note{
+    font-size:12px; color:#A6AFB9; font-style:italic; margin-top:10px;
+  }
+
+  /* ---------- About ---------- */
+  .about{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--text-soft); font-size:15px; margin-bottom:16px;}
+  .skills-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .skill-pill{
+    font-size:13px; font-family:'IBM Plex Mono', monospace;
+    border:1px solid var(--line); padding:7px 13px; border-radius:20px;
+    color:var(--navy); background:var(--bg);
+  }
+  .side-box{
+    background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:24px;
+  }
+  .side-box h4{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-soft); margin-bottom:14px;}
+  .side-row{display:flex; justify-content:space-between; font-size:14px; padding:9px 0; border-bottom:1px solid var(--line);}
+  .side-row:last-child{border-bottom:none;}
+  .side-row .k{color:var(--text-soft);}
+  .side-row .v{font-weight:500; color:var(--navy);}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--navy); color:#fff;}
+  .contact .sec-head h2{color:#fff;}
+  .contact .sec-head p{color:#AEC3D8;}
+  .contact-row{display:flex; gap:18px; flex-wrap:wrap; margin-top:8px;}
+  .contact-card{
+    flex:1; min-width:200px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:6px; padding:22px;
+  }
+  .contact-card .k{font-size:12px; color:#7FB8B8; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px;}
+  .contact-card .v{font-size:15px; font-weight:500;}
+  .contact-card a:hover{color:#7FD4D4;}
+
+  footer{
+    background:#0F1B30; color:#8896A8; font-size:13px;
+    padding:28px 0; text-align:center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="wrap">
+      <div><span class="dot"></span>Disponível para oportunidades remotas</div>
+      <div class="mono">Curitiba, BR · UTC-3</div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap">
+      <div class="brand">Diego<span>.</span>Rufino</div>
+      <nav class="links">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">IT Project Manager · Infraestrutura &amp; Sistemas</div>
+      <h1>Entrego projetos de TI que <em>funcionam em produção</em>, não só no papel.</h1>
+      <p class="lead">
+        [Placeholder] Frase de posicionamento — ex: "Gerencio projetos de infraestrutura, IAM e
+        compliance no setor de saúde, conectando times técnicos e stakeholders de negócio."
+      </p>
+      <div class="cta-row">
+        <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+        <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="wrap">
+      <div class="metric">
+        <div class="num">[X]</div>
+        <div class="label">Projetos entregues</div>
+      </div>
+      <div class="metric">
+        <div class="num">[X]</div>
+        <div class="label">Anos de experiência</div>
+      </div>
+      <div class="metric">
+        <div class="num">[X]%</div>
+        <div class="label">Métrica de impacto (ex: redução de tempo)</div>
+      </div>
+      <div class="metric">
+        <div class="num">[X]</div>
+        <div class="label">Stakeholders / times coordenados</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Portfólio</div>
+        <h2>Projetos &amp; entregas</h2>
+        <p>Substitua os cards abaixo pelos seus projetos reais. Estruture cada um como: contexto → ação → resultado mensurável.</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="card">
+          <span class="tag">IAM / SEGURANÇA</span>
+          <h3>[Nome do Projeto 1]</h3>
+          <p>[Placeholder] Breve contexto do problema de negócio e seu papel no projeto. 2-3 linhas.</p>
+          <div class="result">Resultado: <span class="mono">[ex: -40% tempo de provisionamento]</span></div>
+          <div class="placeholder-note">Substituir por projeto real de IAM/auditoria</div>
+        </div>
+
+        <div class="card">
+          <span class="tag">INFRAESTRUTURA</span>
+          <h3>[Nome do Projeto 2]</h3>
+          <p>[Placeholder] Breve contexto do problema de negócio e seu papel no projeto. 2-3 linhas.</p>
+          <div class="result">Resultado: <span class="mono">[ex: 99.9% uptime alcançado]</span></div>
+          <div class="placeholder-note">Substituir por projeto real de infraestrutura</div>
+        </div>
+
+        <div class="card">
+          <span class="tag">COMPLIANCE</span>
+          <h3>[Nome do Projeto 3]</h3>
+          <p>[Placeholder] Breve contexto do problema de negócio e seu papel no projeto. 2-3 linhas.</p>
+          <div class="result">Resultado: <span class="mono">[ex: 100% conformidade em auditoria]</span></div>
+          <div class="placeholder-note">Substituir por projeto real de compliance</div>
+        </div>
+
+        <div class="card">
+          <span class="tag">GESTÃO DE PROJETOS</span>
+          <h3>[Nome do Projeto 4]</h3>
+          <p>[Placeholder] Breve contexto do problema de negócio e seu papel no projeto. 2-3 linhas.</p>
+          <div class="result">Resultado: <span class="mono">[ex: entrega 3 semanas antes do prazo]</span></div>
+          <div class="placeholder-note">Substituir por projeto real de gestão</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="sobre">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Perfil</div>
+        <h2>Sobre mim</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>[Placeholder] Parágrafo 1 — sua trajetória profissional: formação em engenharia, experiência em TI no setor de saúde, projetos de IAM, auditorias e compliance.</p>
+          <p>[Placeholder] Parágrafo 2 — o que você busca agora: oportunidades remotas com empresas internacionais, seu diferencial como PM técnico bilíngue.</p>
+          <div class="skills-list">
+            <span class="skill-pill">Gestão de Projetos</span>
+            <span class="skill-pill">IAM</span>
+            <span class="skill-pill">Auditoria &amp; Compliance</span>
+            <span class="skill-pill">Infraestrutura de TI</span>
+            <span class="skill-pill">Stakeholder Management</span>
+            <span class="skill-pill">[Adicionar mais]</span>
+          </div>
+        </div>
+        <div class="side-box">
+          <h4>Resumo rápido</h4>
+          <div class="side-row"><span class="k">Cargo atual</span><span class="v">IT Project Manager</span></div>
+          <div class="side-row"><span class="k">Setor</span><span class="v">Saúde / Healthcare IT</span></div>
+          <div class="side-row"><span class="k">Localização</span><span class="v">Curitiba, BR</span></div>
+          <div class="side-row"><span class="k">Fuso horário</span><span class="v">UTC-3</span></div>
+          <div class="side-row"><span class="k">Idiomas</span><span class="v">Português, Inglês</span></div>
+          <div class="side-row"><span class="k">Formação</span><span class="v">Engenharia</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Contato</div>
+        <h2>Vamos conversar</h2>
+        <p>Aberto a oportunidades remotas. Os melhores canais para falar comigo estão abaixo.</p>
+      </div>
+      <div class="contact-row">
+        <div class="contact-card">
+          <div class="k">Email</div>
+          <div class="v"><a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="k">LinkedIn</div>
+          <div class="v"><a href="#" target="_blank">linkedin.com/in/seu-usuario</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="k">GitHub</div>
+          <div class="v"><a href="#" target="_blank">github.com/seu-usuario</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Diego Rufino. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
